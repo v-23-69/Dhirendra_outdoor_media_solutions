@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0b1f3a;
+  --navy-deep: #061526;
+  --yellow: #e6b800;
+  --yellow-soft: #f0d56a;
+  --accent-ink: #8a6000;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #6b6b6b;
+  --ink-faint: #9a9a9a;
+  --surface: #ffffff;
+  --surface-muted: #f2f0eb;
+  --border: #ddd8cf;
+  --whatsapp: #128c7e;
+  --whatsapp-hover: #0e7368;
+  --status-available: #1b7a4e;
+  --status-booked: #a65d00;
+  --shadow-card: 0 12px 28px rgba(11, 31, 58, 0.1);
+  --background: var(--surface);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1.14);
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes bounce-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+.animate-fade-up-delay {
+  animation: fade-up 0.7s ease-out 0.12s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fade-up 0.7s ease-out 0.24s both;
+}
+
+.hero-kenburns {
+  animation: kenburns 5.2s ease-out forwards;
+  will-change: transform;
+}
+
+.typewriter-caret {
+  display: inline-block;
+  margin-left: 2px;
+  font-weight: 400;
+  color: var(--yellow);
+  animation: caret-blink 1s step-end infinite;
+}
+
+.animate-bounce-soft {
+  animation: bounce-soft 1.8s ease-in-out infinite;
+}
+
+.photo-slot {
+  background-color: #ebe8e1;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 12px,
+    rgba(11, 31, 58, 0.035) 12px,
+    rgba(11, 31, 58, 0.035) 24px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-fade-up-delay,
+  .animate-fade-up-delay-2,
+  .hero-kenburns,
+  .animate-bounce-soft,
+  .typewriter-caret {
+    animation: none;
+  }
+}
